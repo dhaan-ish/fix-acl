@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, type CSSProperties } from "react";
+import { useEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import {
   initialWorkout,
   REPS_PER_ROUND,
@@ -31,6 +31,18 @@ function ResetIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M3.5 10a8.5 8.5 0 1 1 1.8 7.5M3.5 4.5V10H9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ThemeIcon({ dark }: { dark: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {dark ? (
+        <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      )}
     </svg>
   );
 }
@@ -96,6 +108,7 @@ function RepGrid({
 export default function Workout() {
   const [workout, dispatch] = useReducer(workoutReducer, initialWorkout);
   const resetDialog = useRef<HTMLDialogElement>(null);
+  const [darkMode, setDarkMode] = useState(false);
   const { completed, status, remainingMs, hydrated, canSave } = workout;
   const running = status === "running";
   const paused = status === "paused";
@@ -186,6 +199,21 @@ export default function Workout() {
     dispatch({ type: running ? "pause" : "start", now: Date.now() });
   }
 
+  useEffect(() => {
+    setDarkMode(document.documentElement.dataset.theme === "dark");
+  }, []);
+
+  function toggleTheme() {
+    const next = darkMode ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    setDarkMode(!darkMode);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Theme still applies for this visit when storage is blocked.
+    }
+  }
+
   function openResetDialog() {
     if (running) dispatch({ type: "pause", now: Date.now() });
     resetDialog.current?.showModal();
@@ -213,6 +241,9 @@ export default function Workout() {
         </a>
         <div className="header-right">
           <span className="header-caption">LESS THINKING.<br />MORE MOVING.</span>
+          <button className="icon-button" onClick={toggleTheme} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Switch to light mode" : "Switch to dark mode"}>
+            <ThemeIcon dark={darkMode} />
+          </button>
           <button className="icon-button" onClick={openResetDialog} disabled={!canReset} aria-label="Reset session" title="Reset session">
             <ResetIcon />
           </button>
