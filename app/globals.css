@@ -232,3 +232,61 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 35px; letter
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Dark theme: same palette family (olive neutrals + lime), applied via [data-theme="dark"] on <html>. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #14160f;
+  --foreground: #ecebe0;
+  --muted: #9a9f8a;
+  --line: #31352a;
+  --lime-dark: #b6d44f;
+  --panel: #1c1f16;
+}
+[data-theme="dark"] button:focus-visible, [data-theme="dark"] a:focus-visible { outline-color: #a3c04a; }
+[data-theme="dark"] .wordmark-period { color: #a3c04a; }
+[data-theme="dark"] .live-dot { background: #a3c04a; }
+[data-theme="dark"] h1 span { color: #8f967c; }
+[data-theme="dark"] .timer-panel { box-shadow: 0 6px 20px #00000033; }
+[data-theme="dark"] .round-tab.is-selected, [data-theme="dark"] ::selection { color: #25281f; }
+[data-theme="dark"] .round-tab.is-done { background: #272d1c; color: #b9cf8a; }
+[data-theme="dark"] .status-dot { background: #7b816b; }
+[data-theme="dark"] .ring-outer, [data-theme="dark"] .ring-track { stroke: #2a2e21; }
+[data-theme="dark"] .dial-tick { stroke: #3a3f2d; }
+[data-theme="dark"] .dial-tick.is-done { stroke: #9ab34a; }
+[data-theme="dark"] .timer-rep-label { color: #a0a68d; }
+[data-theme="dark"] .timer-unit { color: #9aa188; }
+[data-theme="dark"] .timer-caption { color: #8f9482; }
+[data-theme="dark"] .dial-marker { background: #0e100a; }
+[data-theme="dark"] .start-button { color: #25281f; }
+[data-theme="dark"] .start-button.is-running { background: #2f3524; border-color: #3f4730; color: var(--lime); }
+[data-theme="dark"] .action-footnote { color: #8f9482; }
+[data-theme="dark"] .equalizer i { background: #a3c04a; }
+[data-theme="dark"] .finish-burst { color: #a9c43c; }
+[data-theme="dark"] .journey-header .eyebrow { color: #9aa088; }
+[data-theme="dark"] .total-count > span { color: #8f9482; }
+[data-theme="dark"] .session-progress { background: #2a2e21; }
+[data-theme="dark"] .round-index { color: #8a9078; }
+[data-theme="dark"] .duration-tag { color: #9aa088; }
+[data-theme="dark"] .round-count { color: #9ba286; }
+[data-theme="dark"] .rep-cell { background: #242820; border-color: #31352a; color: #7f8570; }
+[data-theme="dark"] .rep-cell.is-current { background: var(--panel); border-color: #8ea15f; color: var(--foreground); box-shadow: 0 0 0 2px #a3c04a33; }
+[data-theme="dark"] .rep-cell.is-running { background: #2a3020; }
+[data-theme="dark"] .rep-cell.is-done { color: #3f4e21; }
+[data-theme="dark"] .grid-legend { color: #9aa088; }
+[data-theme="dark"] .legend-current { border-color: #8ea15f; }
+[data-theme="dark"] .legend-next { background: #242820; border-color: #3a3f2d; }
+[data-theme="dark"] .little-note > svg { color: #98a574; }
+[data-theme="dark"] .little-note p { color: #9aa088; }
+[data-theme="dark"] .little-note > span { color: #98a574; }
+[data-theme="dark"] .app-footer { color: #8f9482; }
+[data-theme="dark"] .reset-dialog { box-shadow: 0 24px 80px #00000066; }
+[data-theme="dark"] .dialog-confirm { color: #25281f; }
+@media (hover: hover) {
+  [data-theme="dark"] .icon-button:hover:not(:disabled), [data-theme="dark"] .dialog-cancel:hover { background: #2a2e21; }
+  [data-theme="dark"] .start-button:hover:not(:disabled), [data-theme="dark"] .dialog-confirm:hover { background: #c6ec43; }
+  [data-theme="dark"] .start-button.is-running:hover { background: #3a4129; }
+}
+@media (min-width: 760px) {
+  [data-theme="dark"] .session-stamp { border-color: #4a503a; }
+}
